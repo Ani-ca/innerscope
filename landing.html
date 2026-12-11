@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing page</title>
+<meta name="claude:search" content="Responsive landing page for a personality quiz hub with an illustrated lotus hero, four chapter cards, daily vibe check with a weekly mood chart, friends quiz, fun quizzes, a banner and a footer. A switcher shows it at desktop, tablet and phone width.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#e9edef;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+  #stage{height:100%;display:flex;justify-content:center}
+  #f{border:0;background:#fff;width:100%;max-width:var(--fw,100%);height:100%;display:block}
+  #f.narrow{box-shadow:0 0 0 1px #dfe4e6,0 10px 40px rgba(30,40,60,.14)}
+  #sw{position:fixed;left:12px;bottom:12px;z-index:50;background:#fff;border:1px solid #dfe4e6;border-radius:999px;padding:4px;display:flex;gap:4px;box-shadow:0 6px 18px rgba(30,40,60,.14)}
+  #sw button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font:700 12px Manrope,system-ui,sans-serif;color:#4a5560;cursor:pointer}
+  #sw button.on{background:#285672;color:#fff}
+  @media (max-width:650px){#sw{display:none}}
+  #pg{position:fixed;left:12px;bottom:56px;z-index:50;background:#fff;border:1px solid #dfe4e6;border-radius:999px;padding:4px;display:flex;gap:4px;box-shadow:0 6px 18px rgba(30,40,60,.14)}
+  #pg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font:700 12px Manrope,system-ui,sans-serif;color:#4a5560;cursor:pointer}
+  #pg button:hover{background:#e4f6f3;color:#0b5e53}
+  @media (max-width:650px){#pg{display:none}}
+  #t{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#1d2330;color:#fff;font:600 14px Manrope,system-ui,sans-serif;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;white-space:nowrap}
+  #t.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="f" title="Landing page"></iframe></div>
+<div id="sw" role="group" aria-label="Preview width"><button data-w="" class="on">Desktop</button><button data-w="768px">Tablet</button><button data-w="390px">Phone</button><button data-w="320px">Small</button></div>
+<div id="pg" role="group" aria-label="Jump to a page"><button data-p="signup.html">Sign up</button><button data-p="check-email.html">S1 inbox</button><button data-p="email-confirmed.html">S2 confirmed</button></div>
+<div id="t" role="status"></div>
+<script>
+const f=document.getElementById("f"),t=document.getElementById("t");let tt;
+function toast(m){t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
+document.querySelectorAll("#sw button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#sw button").forEach(x=>x.classList.toggle("on",x===b));
+  const w=b.dataset.w;
+  if(w){f.style.setProperty("--fw",w);f.classList.add("narrow")}else{f.style.removeProperty("--fw");f.classList.remove("narrow")}
+});
+/* links to other app pages are not built yet: show a note instead of a broken page */
+f.addEventListener("load",()=>{try{
+  f.contentDocument.addEventListener("click",e=>{
+    const a=e.target.closest&&e.target.closest("a[href]");
+    const h=a&&a.getAttribute("href");
+    if(a&&h==="/login"){e.preventDefault();f.src="signin.html?v="+Date.now();return}
+    if(a&&!h.startsWith("#")&&!/^(about|landing-design|signin|signup|privacy|terms|cookies|faq|check-email|email-confirmed).html/.test(h)){e.preventDefault();toast("This opens the app in the full prototype")}
+  });
+}catch(_){}});
+document.querySelectorAll("#pg button").forEach(b=>b.onclick=()=>{f.src=b.dataset.p+"?v="+Date.now()});
+f.src="landing-design.html?v="+Date.now();
+</script>
+</body>
+</html>
