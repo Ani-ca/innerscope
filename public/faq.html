@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Innerscope</title>
+<meta name="claude:search" content="FAQ page for Innerscope, a personality quiz site. Expandable questions about getting started, quizzes and chapters, results, friends quizzes, the daily check in and account and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    font: clamp(10px, 1.323vw, 16px) Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #14191d;
+    --teal: #24566b;
+    --line: #e9edf0;
+    --p: #2cc4b0; --soft: #e4f6f3; --deep: #0b5e53; --pt: #128a7a;
+    --grad: linear-gradient(135deg,#22b5a2,#8f78f0);
+    --hero-bg: linear-gradient(180deg, #fdfefe 0%, #fcfdfe 35%, #f6fafa 62%, #f1f6fb 88%, #f1f4fb 100%);
+    --shadow: 0 1px 3px #1530400e;
+    --g1:linear-gradient(135deg,#22b5a2,#3fb4d8);--g2:linear-gradient(135deg,#3fa9e0,#7a8cf0);--g3:linear-gradient(135deg,#8f78f0,#c06fe6);--g4:linear-gradient(135deg,#d46fe0,#f070b8);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: .96rem; line-height: 1.45; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid #217e93; outline-offset: 3px; }
+  [id] { scroll-margin-top: 1rem; }
+  p, h1, h2, h3 { margin: 0; }
+  p { color: #42484b; }
+  h1, h2, h3 { line-height: 1.13; }
+  h2 { font-size: 1.6rem; }
+  .wrap { width: min(55rem, calc(100% - 3.2rem)); margin-inline: auto; }
+  .icon { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: middle; }
+  .eyebrow { font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pt); margin-bottom: .5rem; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45em;
+    padding: .62rem 1.45rem; min-height: 2.75rem; border: none;
+    border-radius: 999px; background: #fff; color: var(--deep); font-size: .95rem;
+    font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--pt); white-space: nowrap;
+  }
+  .button.primary { color: #fff; background: var(--grad); box-shadow: none; }
+  .button:hover { filter: brightness(.96); }
+  .header { background: #fff; border-bottom: 1px solid #edf0f1; }
+  .header .wrap { min-height: 3.85rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.2rem; font-weight: 700; }
+  .brand .icon { color: #9297ad; width: 1.8rem; height: 1.8rem; stroke-width: 1; }
+  .nav, .account { display: flex; align-items: center; gap: .6rem; font-size: .82rem; white-space: nowrap; }
+  .nav span { font-size: .62rem; }
+  .account { gap: 1.25rem; color: var(--teal); }
+  .account .button { min-height: 2rem; padding: .3rem .65rem; font-size: .8rem; }
+  .mobile-nav { display: none; }
+  .banner { isolation: isolate; position: relative; overflow: hidden; padding: 1.75rem 1.4rem; text-align: center; color: #fff; border-radius: 28px; background: linear-gradient(160deg, #22b5a2, #6c8fe8 55%, #9a78f0); box-shadow: 0 .35rem .9rem #1c526220; }
+  .banner p { color: #ecfbfc; margin: .48rem 0 1.25rem; }
+  .banner-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .footer { margin-top: 2.4rem; border-top: 1px solid #e6eaed; padding-block: 1.65rem; display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 1rem; align-items: start; font-size: .85rem; }
+  .footer strong { display: block; margin-bottom: .45rem; }
+  .footer a:not(.brand) { display: block; padding-bottom: .25rem; color: #4b5358; }
+  .fhero{background:var(--hero-bg);border-bottom:1px solid #edf0f1;padding:3rem 0 2.6rem;text-align:center}
+  .fhero .in{width:min(40rem,calc(100% - 3.2rem));margin-inline:auto}
+  .fhero h1{font-size:2.36rem;letter-spacing:-.035em;margin:.5rem 0 .8rem;text-wrap:balance}
+  .fhero p{max-width:33rem;margin-inline:auto}
+  .page{padding:2.5rem 0 0}
+  .sec+.sec{margin-top:2.25rem}
+  .sh{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem}
+  .sh .tile{width:2.5rem;height:2.5rem;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+  .sh .tile .icon{width:1.3rem;height:1.3rem}
+  .sh h2{font-size:1.3rem;letter-spacing:-.02em}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 3px #1530400e,0 10px 30px #1530400a;margin-bottom:.6rem;overflow:hidden}
+  .faq details[open]{border-color:#c9e6e1}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.25rem;padding:.7rem 1.25rem;font-weight:700}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{color:var(--teal)}
+  .faq summary .ch{flex:none;width:1.9rem;height:1.9rem;padding:.45rem;border-radius:999px;background:var(--soft);fill:none;stroke:var(--pt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  .faq details[open] summary .ch{transform:rotate(180deg)}
+  .faq details p{padding:0 1.25rem 1.1rem}
+  .faq a{color:var(--pt);font-weight:700}
+  .faq a:hover{text-decoration:underline}
+  .banner{margin-top:2.5rem}
+  .banner h2{font-size:1.6rem}
+  .toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#1d2330;color:#fff;font-size:.9rem;font-weight:600;padding:.7rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+  @media (max-width:650px){
+    :root{font-size:14px}
+    body{font-size:1rem}
+    .wrap{width:calc(100% - 2rem)}
+    .fhero{padding:2.25rem 0 2rem}.fhero .in{width:calc(100% - 2rem)}.fhero h1{font-size:1.62rem}
+    .page{padding-top:1.75rem}.sec+.sec{margin-top:1.75rem}
+    .faq summary{padding:.65rem 1rem}.faq details p{padding:0 1rem 1rem}
+    .banner{margin-top:1.75rem}
+  }
+  /* Innerscope header: logo left, Sign in + Start now right */
+  .header .brand img{display:block;height:2.3rem;width:auto}
+  .footer .brand img{display:block;height:2rem;width:auto}
+  .account{gap:.5rem}
+  .account .button{width:auto;min-height:2.25rem;padding:.3rem 1rem;font-size:.85rem;font-weight:700}
+  .account .button.primary{color:#fff;background:var(--grad);box-shadow:none}
+  .account .button.ghost{color:var(--deep,#0b5e53);background:#fff;box-shadow:inset 0 0 0 1.5px var(--pt)}
+  .account .button{min-width:7rem}
+  @media (max-width:650px){.account .button{min-width:5.5rem}.header .brand img{height:1.75rem}.account>a:first-child{display:inline-flex}.account{gap:.4rem}.account .button{min-height:2rem;padding:.25rem .7rem;font-size:.8rem}.mobile-nav{margin-inline:auto 0}}
+  @media (max-width:400px){.header .wrap{flex-wrap:nowrap;gap:.5rem}.header .brand img{height:1.5rem}.mobile-nav summary{font-size:0;list-style:none;width:1.5rem;height:1.2rem;background:linear-gradient(currentColor 0 0) 0 10%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 90%/100% 2px no-repeat}.mobile-nav summary::-webkit-details-marker,.mobile-nav summary::marker{display:none;content:""}.account{gap:.35rem}.account .button{min-width:4.9rem;padding:.25rem .6rem;font-size:.75rem}}
+  /* smaller header buttons */
+  .account .button{min-width:5.25rem;min-height:1.9rem;padding:.2rem .7rem;font-size:.78rem}
+  @media (max-width:650px){.account .button{min-width:4.6rem;min-height:1.75rem;padding:.2rem .55rem;font-size:.75rem}.header .brand img{height:1.6rem}}
+  @media (max-width:400px){.account .button{min-width:4.2rem;padding:.2rem .45rem;font-size:.72rem}.header .brand img{height:1.4rem}}
+  .footer{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .footer .fsent{margin:.7rem 0 0;max-width:22rem;font-size:.85rem;line-height:1.5;color:#4b5358}
+  .footer .social{display:flex;gap:.6rem;margin-top:1rem}
+  .footer .social a{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;border:1px solid #d6dadd;border-radius:50%;color:#4b5358}
+  .footer .social svg{width:1.1rem;height:1.1rem;fill:currentColor}
+  .footer .fcols{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1rem 2.5rem;width:100%;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid #e6eaed}
+  .footer .fcols strong{display:block;margin-bottom:.55rem;font-size:.75rem;font-weight:600;color:#8a949a}
+  .footer .fcols a{display:block;padding:0 0 .5rem;color:#1d2330;font-weight:600}
+  .footer .fcols .soon{display:block;padding-bottom:.5rem;color:#8a949a;font-weight:600}
+  @media (max-width:650px){.footer .fcols{grid-template-columns:repeat(3,1fr);gap:1rem .75rem}}
+  @media (min-width:651px){
+    .footer{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:2rem;align-items:start}
+    .footer .brand{grid-column:1;grid-row:1}
+    .footer .fsent{grid-column:1;grid-row:2}
+    .footer .social{grid-column:1;grid-row:3}
+    .footer .fcols{display:contents}
+    .footer .fcols>div{grid-row:1/span 3;margin:0}
+    .footer .fcols>div:nth-child(1){grid-column:2}
+    .footer .fcols>div:nth-child(2){grid-column:3}
+    .footer .fcols>div:nth-child(3){grid-column:4}
+    .footer .fsent{max-width:20rem}
+  }
+  /* shared menu and footer: identical on every public page */
+  .header .wrap,.footer{width:min(1088px,calc(100% - 51px));margin-inline:auto;padding-inline:0;box-sizing:border-box}
+  .header .wrap{min-height:62px;gap:16px}
+  .header .brand img{height:28px}
+  .account{gap:8px}
+  .account .button{min-width:84px;min-height:30px;padding:3px 11px;font-size:12.5px;line-height:1.2;font-weight:700}
+  .footer{padding-block:26px;font-size:13.6px;margin-top:0}
+  .footer .brand img{height:26px}
+  .footer .fsent{margin-top:11px;max-width:350px;font-size:13.6px;line-height:1.5}
+  .footer .social{gap:10px;margin-top:16px}
+  .footer .social a{width:36px;height:36px}
+  .footer .social svg{width:18px;height:18px}
+  .footer .fcols{gap:16px 40px;margin-top:20px;padding-top:20px}
+  .footer .fcols strong{margin-bottom:9px;font-size:12px}
+  .footer .fcols a,.footer .fcols .soon{padding-bottom:8px;font-size:13.6px;line-height:1.5}
+  @media (max-width:650px){
+    .header .wrap,.footer{width:calc(100% - 32px)}
+    .header .brand img{height:26px}
+    .account{gap:6px}
+    .account .button{min-width:74px;min-height:28px;padding:3px 9px;font-size:12px}
+    .footer .fcols{gap:16px 12px}
+  }
+  @media (max-width:400px){
+    .header .wrap{gap:8px}
+    .header .brand img{height:22px}
+    .account .button{min-width:67px;padding:3px 7px;font-size:11.5px}
+  }
+  @media (min-width:651px) and (max-width:1024px){.header .brand img{height:22px}.footer .brand img{height:22px}}
+  @media (min-width:651px){.footer{column-gap:32px}.footer .fcols{gap:0;margin:0;padding:0;border:0}}
+  .footer{margin-top:64px}
+  @media (max-width:650px){.footer{margin-top:48px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="innerscope-logo.png" alt="Innerscope"></a>
+    <div class="account"><a class="button ghost" href="signin.html">Sign in</a><a class="button primary" href="signup.html">Start now</a></div>
+  </div>
+</header>
+
+<section class="fhero"><div class="in">
+  <div class="eyebrow">Help</div>
+  <h1>Frequently asked questions</h1>
+  <p>Quick answers about quizzes, chapters, results and your account.</p>
+</div></section>
+
+<main class="wrap page">
+    <section class="sec" id="start"><div class="sh"><span class="tile" style="background:var(--g1)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.7 7.1 18.4l1-5.6L4 8.9l5.6-.7z"/></svg></span><h2>Getting started</h2></div>
+      <div class="faq">
+        <details><summary>What is Innerscope?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Innerscope is a personality hub. You take short quizzes, finish chapters and get results you can share. Each result helps you see a little more of how you think, feel and act.</p></details>
+        <details><summary>Do I need an account?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. An account saves your answers, your progress and your results, so you can come back to them on any visit. You can sign up with your email, with Google or with Apple.</p></details>
+        <details><summary>Is it free to start?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Choose "Start now" and take your first quiz.</p></details>
+        <details><summary>Is this a medical or clinical test?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. The quizzes are for self-reflection and fun. They do not diagnose anything and they are not advice. If you are worried about your health, please talk to a professional.</p></details>
+      </div>
+</section>
+
+    <section class="sec" id="quizzes"><div class="sh"><span class="tile" style="background:var(--g2)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><h2>Quizzes and chapters</h2></div>
+      <div class="faq">
+        <details><summary>How does it work?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>There are 4 chapters. Each chapter has 3 quizzes, so there are 12 quizzes in total. Every quiz has 5 questions and takes a few minutes. When you finish all 3 quizzes in a chapter, you get a result for that chapter.</p></details>
+        <details><summary>Can I start with any chapter?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Chapter 1 is open from the start. The other chapters unlock as you go, at 25%, 50% and 75% of your total progress.</p></details>
+        <details><summary>How is my progress counted?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Each finished quiz is one of 12 pieces. Your progress is the share of those pieces you have found.</p></details>
+        <details><summary>What are fun quizzes?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Fun quizzes are light extras that sit outside the chapters. They do not change your progress.</p></details>
+        <details><summary>Can I retake a quiz?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. We tell you when a retake is available, because your result may change as you do. You can turn this reminder off in Settings.</p></details>
+      </div>
+</section>
+
+    <section class="sec" id="results"><div class="sh"><span class="tile" style="background:var(--g3)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 8l4-4 4 4M5 14v5h14v-5"/></svg></span><h2>Results and sharing</h2></div>
+      <div class="faq">
+        <details><summary>What do I get at the end of a quiz?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>You see your result and a short explanation. Tap "Learn more" to read a longer version with tips for everyday life.</p></details>
+        <details><summary>What is the chapter result?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>When you finish a chapter, we put your 3 quiz results together into one chapter profile. You also get a card you can share.</p></details>
+        <details><summary>Can I share my results?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. You choose what to share and who sees it. Nothing is shared unless you tap Share.</p></details>
+        <details><summary>Why do I see ads?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ads help us keep Innerscope free. Read more in our <a href="privacy.html">privacy policy</a> and <a href="cookies.html">cookies policy</a>.</p></details>
+      </div>
+</section>
+
+    <section class="sec" id="friends"><div class="sh"><span class="tile" style="background:var(--g4)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="10" r="2.4"/><path d="M16.5 15.2a4.6 4.6 0 0 1 4 3.8"/></svg></span><h2>Friends</h2></div>
+      <div class="faq">
+        <details><summary>What is a friends quiz?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>You pick a set of questions about yourself, answer them and share a link. Your friends guess your answers, and you see how well they know you.</p></details>
+        <details><summary>Can I see how my friends answered?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. You see each friend's name and score, best first. You can also see, for each question, the share of friends who picked each answer.</p></details>
+        <details><summary>Do my friends need an account?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. A friend types a name, guesses your answers and sees a score. You see their name and score.</p></details>
+      </div>
+</section>
+
+    <section class="sec" id="checkin"><div class="sh"><span class="tile" style="background:var(--g1)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><h2>Daily check in</h2></div>
+      <div class="faq">
+        <details><summary>What is the daily check in?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>It is a quick way to note how you feel today. Over the week you see your moods side by side, so you can spot patterns.</p></details>
+        <details><summary>Can I get a reminder?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. In Settings you can turn reminders on or off, one by one. They cover the daily check in, retakes, friends, new fun quizzes and new guides.</p></details>
+      </div>
+</section>
+
+    <section class="sec" id="account"><div class="sh"><span class="tile" style="background:var(--g2)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h2>Your account and data</h2></div>
+      <div class="faq">
+        <details><summary>What do you do with my answers?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>We use them to build your results and to improve the site. Our <a href="privacy.html">privacy policy</a> explains what we collect and why.</p></details>
+        <details><summary>How do I change my password?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Open Settings and choose Change password.</p></details>
+        <details><summary>How do I delete my account?<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Open Settings and choose Delete account. We show you what will be deleted and ask you to confirm. This cannot be undone. See our <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms of use</a> for details.</p></details>
+      </div>
+</section>
+
+    <section class="banner" aria-labelledby="banner-title">
+      <svg class="banner-art" viewBox="0 0 550 108" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0h83C78 25 52 58 0 56Zm550 53c-47 8-72 26-79 55h79Z" fill="#a8e4e4" opacity=".1"/>
+        <path d="m0 61 43 13 12 11 7 23M486 0l11 32 13 11 40 13" stroke="#a8e4e4" opacity=".2" fill="none"/>
+        <path d="m94 18 9 3-2 8-8-3Zm-25 30 8 2-4 3-6-2Zm21 26 4 15-15-5Zm369-62 14 12-18 6Zm-14 66 9 3-1 7-10-2Z" fill="#b7e6e8" opacity=".43"/>
+      </svg>
+      <h2 id="banner-title">Still have a question?</h2>
+      <p>Write to us and we will get back to you.</p>
+      <a class="button" href="mailto:hello@innerscope.example">Write to us <span aria-hidden="true">→</span></a>
+    </section>
+</main>
+
+<footer class="wrap footer">
+  <a class="brand" href="index.html"><img src="innerscope-logo.png" alt="Innerscope"></a>
+  <p class="fsent">Short quizzes that build a picture of who you are. Free to start.</p>
+  <div class="social"><a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></div>
+  <nav class="fcols" aria-label="Footer">
+    <div><strong>Explore</strong><a href="index.html">Home</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="#">Contact</a></div>
+    <div><strong>Legal</strong><a href="privacy.html">Privacy</a><a href="cookies.html">Cookie</a><a href="terms.html">Terms</a></div>
+    <div><strong>Account</strong><a href="signup.html">Sign up</a><a href="signin.html">Sign in</a></div>
+  </nav>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+let inWrap=false;try{inWrap=!!parent.document.getElementById("f")}catch(_){}
+if(!inWrap)document.addEventListener("click",e=>{const a=e.target.closest("a[href]");const h=a&&a.getAttribute("href");if(a&&!h.startsWith("#")&&!h.startsWith("mailto:")){e.preventDefault();const t=document.getElementById("toast");t.textContent="This page opens in the full site";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}});
+</script>
+</body>
+</html>

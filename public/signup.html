@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{font:clamp(10px,1.323vw,16px)/1.45 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:#14191d;--line:#e9edf0;--soft:#e4f6f3;--deep:#0b5e53;--pt:#128a7a;--mute:#7b8494;--grad:linear-gradient(135deg,#22b5a2,#8f78f0);--hero-bg:linear-gradient(180deg,#fdfefe 0%,#f6fafa 55%,#f1f4fb 100%)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--hero-bg)}
+  a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+  p,h1,h2{margin:0}
+  :focus-visible{outline:2px solid #217e93;outline-offset:3px}
+  .icon{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+  .header{background:#fff;border-bottom:1px solid #edf0f1}
+  .header .wrap{width:min(55rem,calc(100% - 3.2rem));margin-inline:auto;min-height:3.85rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:inline-flex;align-items:center;gap:.5rem;font-size:1.2rem;font-weight:700}
+  .brand .icon{color:#9297ad;width:1.8rem;height:1.8rem;stroke-width:1}
+  .nav,.account{display:flex;align-items:center;gap:.6rem;font-size:.82rem;white-space:nowrap}
+  .nav span{font-size:.62rem}
+  .account{gap:1.25rem;color:#24566b}
+  .account .button{width:auto;min-height:2rem;padding:.3rem .65rem;font-size:.8rem;color:#fff}
+  .nav a:hover,.account>a:first-child:hover{text-decoration:underline}
+  .mobile-nav{display:none}
+  .mobile-nav summary{cursor:pointer}
+  .footer{width:min(55rem,calc(100% - 3.2rem));margin-inline:auto;border-top:1px solid #e6eaed;padding-block:1.65rem;display:grid;grid-template-columns:2fr repeat(4,1fr);gap:1rem;align-items:start;font-size:.85rem}
+  .footer strong{display:block;margin-bottom:.45rem}
+  .footer a:not(.brand){display:block;padding-bottom:.25rem;color:#4b5358}
+  .footer a:hover{text-decoration:underline}
+  main{flex:1;display:grid;place-items:start center;padding:3rem 1.25rem 3rem}
+  .wrap{width:min(26rem,100%);display:flex;flex-direction:column;gap:1.4rem}
+  .head{text-align:center}
+  .eyebrow{font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pt);margin-bottom:.5rem}
+  h1{font-size:2rem;line-height:1.13;letter-spacing:-.035em;text-wrap:balance}
+  .head p{margin-top:.6rem;color:#42484b}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 3px #1530400e,0 10px 30px #1530400a;padding:1.5rem 1.25rem}
+  form{display:flex;flex-direction:column;gap:1rem}
+  .fld{display:flex;flex-direction:column;gap:.4rem}
+  .fld label{font-size:.85rem;font-weight:700}
+  .fld input{width:100%;min-height:2.9rem;border:1px solid #d9dfe4;border-radius:12px;padding:.6rem .9rem;background:#fff;color:inherit;font-size:1rem;outline:none}
+  .fld input:focus{border-color:#22b5a2;box-shadow:0 0 0 3px #22b5a226}
+  .pw{position:relative}.pw input{padding-right:4.5rem}
+  .pw button{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);border:none;background:none;font-weight:700;font-size:.85rem;color:var(--pt);padding:.5rem .65rem}
+  .err{font-size:.8rem;font-weight:600;color:#c0392b;display:none}
+  .fld.bad input{border-color:#c0392b}.fld.bad .err{display:block}
+  .row{display:flex;justify-content:flex-end;margin-top:-.4rem}
+  .link{font-size:.85rem;font-weight:700;color:var(--pt);background:none;border:none;padding:0}
+  .button{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:2.9rem;border:none;border-radius:999px;color:#fff;background:var(--grad);font-size:1rem;font-weight:700}
+  .button:hover{filter:brightness(.96)}
+  .note{font-size:.8rem;line-height:1.5;color:var(--mute);text-align:center}
+  .note a,.swap a{color:var(--pt);font-weight:700}
+  .swap{text-align:center;font-size:.9rem;color:#3b4454}
+  .soc{display:flex;flex-direction:column;gap:.7rem}
+  .sbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:2.9rem;border:1px solid #d9dfe4;border-radius:999px;background:#fff;color:#14191d;font-size:1rem;font-weight:700}
+  .sbtn:hover{background:#f7f9fa}
+  .sbtn svg{width:1.25rem;height:1.25rem;flex:none}
+  .or{display:flex;align-items:center;gap:.8rem;font-size:.8rem;font-weight:700;color:var(--mute);margin:1.1rem 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ok{text-align:center;display:none;flex-direction:column;align-items:center;gap:.9rem;padding:1rem .25rem}
+  .ok .tick{width:3rem;height:3rem;border-radius:12px;background:var(--soft);color:var(--pt);display:grid;place-items:center}
+  .ok .tick .icon{width:1.6rem;height:1.6rem;stroke-width:2}
+  .ok h2{font-size:1.4rem;letter-spacing:-.03em}.ok p{color:#42484b}
+  .ok .button{width:auto;padding:.6rem 1.8rem}
+  .toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#1d2330;color:#fff;font-size:.9rem;font-weight:600;padding:.7rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+  @media (max-width:650px){.header .wrap,.footer{width:calc(100% - 2rem)}.footer{grid-template-columns:repeat(2,1fr)}.footer .brand{grid-column:1/-1}.nav{display:none}.mobile-nav{display:block;position:relative;margin-left:auto;font-size:.86rem}.mobile-links{position:absolute;z-index:3;top:2rem;right:0;display:grid;width:max-content;background:#fff;box-shadow:0 4px 12px #243d4a24;padding:.5rem;border-radius:.4rem;font-size:.86rem}.mobile-links a{padding:.4rem .55rem}.account{gap:.55rem}.account>a:first-child{display:none}}
+  @media (max-width:480px){main{padding-top:1.75rem}h1{font-size:1.75rem}.card{padding:1.25rem 1rem}}
+
+  /* Innerscope header: logo left, Sign in + Start now right */
+  .header .wrap{flex-direction:row;width:min(55rem,calc(100% - 3.2rem))}
+  .header .brand img{display:block;height:2.3rem;width:auto}
+  .footer .brand img{display:block;height:2rem;width:auto}
+  .account{gap:.5rem}
+  .account .button{width:auto;min-height:2.25rem;padding:.3rem 1rem;font-size:.85rem;font-weight:700}
+  .account .button.primary{color:#fff;background:var(--grad);box-shadow:none}
+  .account .button.ghost{color:var(--deep,#0b5e53);background:#fff;box-shadow:inset 0 0 0 1.5px var(--pt)}
+  .account .button{min-width:7rem}
+  @media (max-width:650px){.account .button{min-width:5.5rem}.header .brand img{height:1.75rem}.account>a:first-child{display:inline-flex}.account{gap:.4rem}.account .button{min-height:2rem;padding:.25rem .7rem;font-size:.8rem}.mobile-nav{margin-inline:auto 0}}
+  @media (max-width:400px){.header .wrap{flex-wrap:nowrap;gap:.5rem}.header .brand img{height:1.5rem}.mobile-nav summary{font-size:0;list-style:none;width:1.5rem;height:1.2rem;background:linear-gradient(currentColor 0 0) 0 10%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 90%/100% 2px no-repeat}.mobile-nav summary::-webkit-details-marker,.mobile-nav summary::marker{display:none;content:""}.account{gap:.35rem}.account .button{min-width:4.9rem;padding:.25rem .6rem;font-size:.75rem}}
+  /* smaller header buttons */
+  .account .button{min-width:5.25rem;min-height:1.9rem;padding:.2rem .7rem;font-size:.78rem}
+  @media (max-width:650px){.account .button{min-width:4.6rem;min-height:1.75rem;padding:.2rem .55rem;font-size:.75rem}.header .brand img{height:1.6rem}}
+  @media (max-width:400px){.account .button{min-width:4.2rem;padding:.2rem .45rem;font-size:.72rem}.header .brand img{height:1.4rem}}
+  .footer{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .footer .fsent{margin:.7rem 0 0;max-width:22rem;font-size:.85rem;line-height:1.5;color:#4b5358}
+  .footer .social{display:flex;gap:.6rem;margin-top:1rem}
+  .footer .social a{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;border:1px solid #d6dadd;border-radius:50%;color:#4b5358}
+  .footer .social svg{width:1.1rem;height:1.1rem;fill:currentColor}
+  .footer .fcols{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1rem 2.5rem;width:100%;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid #e6eaed}
+  .footer .fcols strong{display:block;margin-bottom:.55rem;font-size:.75rem;font-weight:600;color:#8a949a}
+  .footer .fcols a{display:block;padding:0 0 .5rem;color:#1d2330;font-weight:600}
+  .footer .fcols .soon{display:block;padding-bottom:.5rem;color:#8a949a;font-weight:600}
+  @media (max-width:650px){.footer .fcols{grid-template-columns:repeat(3,1fr);gap:1rem .75rem}}
+  @media (min-width:651px){
+    .footer{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:2rem;align-items:start}
+    .footer .brand{grid-column:1;grid-row:1}
+    .footer .fsent{grid-column:1;grid-row:2}
+    .footer .social{grid-column:1;grid-row:3}
+    .footer .fcols{display:contents}
+    .footer .fcols>div{grid-row:1/span 3;margin:0}
+    .footer .fcols>div:nth-child(1){grid-column:2}
+    .footer .fcols>div:nth-child(2){grid-column:3}
+    .footer .fcols>div:nth-child(3){grid-column:4}
+    .footer .fsent{max-width:20rem}
+  }
+  /* shared menu and footer: identical on every public page */
+  .header .wrap,.footer{width:min(1088px,calc(100% - 51px));margin-inline:auto;padding-inline:0;box-sizing:border-box}
+  .header .wrap{min-height:62px;gap:16px}
+  .header .brand img{height:28px}
+  .account{gap:8px}
+  .account .button{min-width:84px;min-height:30px;padding:3px 11px;font-size:12.5px;line-height:1.2;font-weight:700}
+  .footer{padding-block:26px;font-size:13.6px;margin-top:0}
+  .footer .brand img{height:26px}
+  .footer .fsent{margin-top:11px;max-width:350px;font-size:13.6px;line-height:1.5}
+  .footer .social{gap:10px;margin-top:16px}
+  .footer .social a{width:36px;height:36px}
+  .footer .social svg{width:18px;height:18px}
+  .footer .fcols{gap:16px 40px;margin-top:20px;padding-top:20px}
+  .footer .fcols strong{margin-bottom:9px;font-size:12px}
+  .footer .fcols a,.footer .fcols .soon{padding-bottom:8px;font-size:13.6px;line-height:1.5}
+  @media (max-width:650px){
+    .header .wrap,.footer{width:calc(100% - 32px)}
+    .header .brand img{height:26px}
+    .account{gap:6px}
+    .account .button{min-width:74px;min-height:28px;padding:3px 9px;font-size:12px}
+    .footer .fcols{gap:16px 12px}
+  }
+  @media (max-width:400px){
+    .header .wrap{gap:8px}
+    .header .brand img{height:22px}
+    .account .button{min-width:67px;padding:3px 7px;font-size:11.5px}
+  }
+  @media (min-width:651px) and (max-width:1024px){.header .brand img{height:22px}.footer .brand img{height:22px}}
+  @media (min-width:651px){.footer{column-gap:32px}.footer .fcols{gap:0;margin:0;padding:0;border:0}}
+  /* same text scale as the homepage */
+  body{font-size:.96rem}
+  @media (max-width:650px){:root{font-size:14px}body{font-size:1rem}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rosette" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="12" rx="3.6" ry="11"/><ellipse cx="12" cy="12" rx="3.6" ry="11" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="3.6" ry="11" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="3.6" ry="11" transform="rotate(135 12 12)"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+<header class="header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="innerscope-logo.png" alt="Innerscope"></a>
+  <div class="account"><a class="button ghost" href="signin.html">Sign in</a><a class="button primary" href="signup.html">Start now</a></div>
+</div></header>
+<main><div class="wrap">
+  <div class="head" id="head"><div class="eyebrow">Sign up</div><h1>Create your account</h1><p>Keep your results and your progress on any phone.</p></div>
+  <div class="card">
+    <div class="soc"><button type="button" class="sbtn" onclick="social()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign up with Google</button><button type="button" class="sbtn" onclick="social()"><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#000" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Sign up with Apple</button></div><div class="or">or</div><form id="f" novalidate onsubmit="return go(event)"><div class="fld" id="w_ue"><label for="ue">Email</label><input id="ue" type="email" placeholder="you@example.com" autocomplete="email"><span class="err">Enter a valid email</span></div><div class="fld" id="w_up"><label for="up">Password</label><div class="pw"><input id="up" type="password" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" onclick="show('up',this)">Show</button></div><span class="err">Use at least 8 characters</span></div><button class="button" type="submit">Create account</button><p class="note">By creating an account you agree to the <a href="#" onclick="toast('Terms go here');return false">terms</a> and <a href="#" onclick="toast('Privacy policy goes here');return false">privacy policy</a>.</p></form>
+    <div class="ok" id="ok"><span class="tick"><svg class="icon"><use href="#check"/></svg></span><h2 id="okh"></h2><p id="okp"></p><button class="button" onclick="toast('This opens the app in the full prototype')">Start my first quiz</button></div>
+  </div>
+  <p class="swap" id="swap">Already have an account? <a href="signin.html">Sign in</a></p>
+</div></main>
+<footer class="footer">
+  <a class="brand" href="index.html"><img src="innerscope-logo.png" alt="Innerscope"></a>
+  <p class="fsent">Short quizzes that build a picture of who you are. Free to start.</p>
+  <div class="social"><a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></div>
+  <nav class="fcols" aria-label="Footer">
+    <div><strong>Explore</strong><a href="index.html">Home</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="#">Contact</a></div>
+    <div><strong>Legal</strong><a href="privacy.html">Privacy</a><a href="cookies.html">Cookie</a><a href="terms.html">Terms</a></div>
+    <div><strong>Account</strong><a href="signup.html">Sign up</a><a href="signin.html">Sign in</a></div>
+  </nav>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+function show(id,b){const i=$(id),h=i.type==="password";i.type=h?"text":"password";b.textContent=h?"Hide":"Show"}
+function chk(id,ok){$("w_"+id).classList.toggle("bad",!ok);return ok}
+function done(h,p){$("f").hidden=true;document.querySelector(".soc").style.display="none";document.querySelector(".or").style.display="none";$("head").style.display="none";$("swap").style.display="none";$("okh").textContent=h;$("okp").textContent=p;$("ok").style.display="flex"}
+function go(e){e.preventDefault();const em=v=>/.+@.+\..+/.test(v.trim());const b=chk('ue',em($('ue').value)),c=chk('up',$('up').value.length>=8);if(b&&c){try{sessionStorage.setItem('ip-email',$('ue').value.trim())}catch(_){}location.href='check-email.html'}return false}
+function social(){done('Account created',"You're all set. Start with your first quiz.")}
+/* standalone copy (not inside the landing wrapper): links to other pages show a note */
+let inWrap=false;try{inWrap=!!parent.document.getElementById("f")}catch(_){}
+if(!inWrap)document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a&&!a.getAttribute("href").startsWith("#")){e.preventDefault();toast("This page opens in the full site")}});
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+</script>
+</body>
+</html>
