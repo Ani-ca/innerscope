@@ -203,7 +203,7 @@
   <h1>You're all set</h1>
   <p>Your account is ready. Take your first quiz and start building your picture.</p>
   <div class="ad">Ad</div>
-  <a class="button primary go" href="#" onclick="toast('This opens the app in the full prototype');return false">Start here</a>
+  <a class="button primary go" href="prototype.html">Start here</a>
 </div></section>
 <main>
   <section class="steps cw" aria-labelledby="st">
@@ -238,8 +238,6 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
-let inWrap=false;try{inWrap=!!parent.document.getElementById("f")}catch(_){}
-if(!inWrap)document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a&&!a.getAttribute("href").startsWith("#")){e.preventDefault();toast("This page opens in the full site")}});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 </script>
 </body>

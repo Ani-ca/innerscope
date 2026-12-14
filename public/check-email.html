@@ -238,8 +238,6 @@
 <script>
 const $=id=>document.getElementById(id);
 try{const e=sessionStorage.getItem("ip-email");if(e)$("em").textContent=e}catch(_){}
-let inWrap=false;try{inWrap=!!parent.document.getElementById("f")}catch(_){}
-if(!inWrap)document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a&&!a.getAttribute("href").startsWith("#")){e.preventDefault();toast("This page opens in the full site")}});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 </script>
 </body>

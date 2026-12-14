@@ -356,20 +356,7 @@
 <header class="header">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="innerscope-logo.png" alt="Innerscope"></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="index.html#chapters">The 4 chapters</a><span aria-hidden="true">·</span>
-      <a href="index.html#quizzes">Fun quizzes</a><span aria-hidden="true">·</span>
-      <a href="index.html#friends">Friends</a><span aria-hidden="true">·</span>
-      <a href="index.html#vibe">Vibe check</a><span aria-hidden="true">·</span>
-      <a href="about.html" aria-current="page">About</a>
-    </nav>
-    <details class="mobile-nav">
-      <summary>Menu</summary>
-      <nav class="mobile-links" aria-label="Mobile navigation">
-        <a href="index.html#chapters">The 4 chapters</a><a href="index.html#quizzes">Fun quizzes</a><a href="index.html#friends">Friends</a><a href="index.html#vibe">Vibe check</a><a href="about.html">About</a><a href="/login">Log in</a>
-      </nav>
-    </details>
-    <div class="account"><a href="/login">Log in</a><a class="button primary" href="/test">Start free test</a></div>
+    <div class="account"><a class="button ghost" href="signin.html">Sign in</a><a class="button primary" href="signup.html">Start now</a></div>
   </div>
 </header>
 <main>
@@ -378,7 +365,7 @@
       <p class="eyebrow">About Innerscope</p>
       <h1 id="about-title">Twelve short quizzes, one clear picture of you</h1>
       <p class="lead">Innerscope is a guided way to learn how you tick. You take short quizzes, one chapter at a time, and each result is written in plain words you can use this week.</p>
-      <div class="actions"><a class="button primary" href="/test">Start here <span aria-hidden="true">→</span></a><a class="button" href="#curriculum">Learn more</a></div>
+      <div class="actions"><a class="button primary" href="signup.html">Start here <span aria-hidden="true">→</span></a><a class="button" href="#curriculum">Learn more</a></div>
 </div>
   </section>
   <section class="wrap sec" id="how" aria-labelledby="how-title">
@@ -441,7 +428,7 @@
     </svg>
     <h2 id="banner-title">Ready to start Chapter 1?</h2>
     <p>Find out how you roll in about five questions.</p>
-    <a class="button" href="/test">Start here <span aria-hidden="true">→</span></a>
+    <a class="button" href="signup.html">Start here <span aria-hidden="true">→</span></a>
   </section>
 </main>
 <footer class="wrap footer">
@@ -454,9 +441,5 @@
     <div><strong>Account</strong><a href="signup.html">Sign up</a><a href="signin.html">Sign in</a></div>
   </nav>
 </footer>
-<script>
-  const menu = document.querySelector('.mobile-nav');
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
-</script>
 </body>
 </html>

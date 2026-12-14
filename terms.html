@@ -271,8 +271,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
-let inWrap=false;try{inWrap=!!parent.document.getElementById("f")}catch(_){}
-if(!inWrap)document.addEventListener("click",e=>{const a=e.target.closest("a[href]");const h=a&&a.getAttribute("href");if(a&&!h.startsWith("#")&&!h.startsWith("mailto:")){e.preventDefault();const t=document.getElementById("toast");t.textContent="This page opens in the full site";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}});
 const toc=document.getElementById("toc"),mq=matchMedia("(max-width:900px)");
 function fold(){if(mq.matches)toc.removeAttribute("open");else toc.setAttribute("open","")}
 fold();mq.addEventListener("change",fold);

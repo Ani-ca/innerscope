@@ -176,9 +176,6 @@ function chk(id,ok){$("w_"+id).classList.toggle("bad",!ok);return ok}
 function done(){location.href="prototype.html"}
 function go(e){e.preventDefault();const em=v=>/.+@.+\..+/.test(v.trim());const a=chk('ie',em($('ie').value)),b=chk('ip',$('ip').value.length>0);if(a&&b)done();return false}
 function social(){done()}
-/* standalone copy (not inside the landing wrapper): links to other pages show a note */
-let inWrap=false;try{inWrap=!!parent.document.getElementById("f")}catch(_){}
-if(!inWrap)document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a&&!a.getAttribute("href").startsWith("#")){e.preventDefault();toast("This page opens in the full site")}});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 </script>
 </body>
